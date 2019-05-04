@@ -24,8 +24,6 @@ Welcome to the zDC1 wiki!
 
 以上完成后,就可以[开始使用](https://github.com/a2633063/zDC1_public/wiki/开始使用)了
 
-如果你是开发人员想尝试做自己的软件开发,请查看[代码编译](#代码编译)
-
 
 
 ## 功能
