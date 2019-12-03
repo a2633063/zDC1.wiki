@@ -8,6 +8,8 @@ zDC1通过MQTT服务器接入ha.通过[MQTT配置](https://github.com/a2633063/z
 
 ## home assistant配置
 
+注意: 不建议为了此排插入坑hass,使用hass需要很多时间专门来学习相关内容.本人没有精力教授hass相关配置.仅提供配置文件.请自行学习相关配置方式
+
 以下内容中,
 
 `MAC`为设备的mac地址小写,如`123456789abc`
