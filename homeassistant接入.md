@@ -1,3 +1,5 @@
+此文档对应zDC1固件**v1.0.0及以上**版本.
+
 zDC1支持接入home assistant(一下简称为ha).
 
 ## zDC1设置
@@ -14,53 +16,76 @@ zDC1通过MQTT服务器接入ha.通过[MQTT配置](https://github.com/a2633063/z
 
 `MAC`为设备的mac地址小写,如`123456789abc`
 
-`XXXX`为唯一标识符,保证接入多个dc1时,每个dc1的XXXX不同即可.
-
 >  注意:如果接入多个zDC1,请保证以下 `name`字段唯一性
 
 ```
 switch:
   - platform: mqtt
-    name: 'zDC1_plug0_XXXX'
-    state_topic: 'homeassistant/switch/MAC/plug_0/state'
-    command_topic: 'device/zdc1/set'
-    payload_on: '{"mac":"MAC","plug_0":{"on":1}}'
-    payload_off: '{"mac":"MAC","plug_0":{"on":0}}'
+    name: 'zDC1_plug0_MACMAC'
+    state_topic: 'device/zdc1/MACMAC/state'
+    command_topic: 'device/zdc1/MACMAC/set'
+    payload_on: '{"mac":"MACMAC","plug_0":{"on":1},"plug_1":{"on":1},"plug_2":{"on":1},"plug_3":{"on":1}}'
+    payload_off: '{"mac":"MACMAC","plug_0":{"on":0}}'
+    value_template: '{{ value_json.plug_0.on }}'
+    state_on: '1'
+    state_off: '0'
+#    availability_topic: "device/zdc1/MACMAC/availability"
+#    payload_available: 1
+#    payload_not_available: 0
   - platform: mqtt
-    name: 'zDC1_plug1_XXXX'
-    state_topic: 'homeassistant/switch/MAC/plug_1/state'
-    command_topic: 'device/zdc1/set'
-    payload_on: '{"mac":"MAC","plug_1":{"on":1}}'
-    payload_off: '{"mac":"MAC","plug_1":{"on":0}}'
+    name: 'zDC1_plug1_MACMAC'
+    state_topic: 'device/zdc1/MACMAC/state'
+    command_topic: 'device/zdc1/MACMAC/set'
+    payload_on: '{"mac":"MACMAC","plug_1":{"on":1}}'
+    payload_off: '{"mac":"MACMAC","plug_1":{"on":0}}'
+    value_template: '{{ value_json.plug_1.on }}'
+    state_on: '1'
+    state_off: '0'
+#    availability_topic: "device/zdc1/MACMAC/availability"
+#    payload_available: 1
+#    payload_not_available: 0
   - platform: mqtt
-    name: 'zDC1_plug2_XXXX'
-    state_topic: 'homeassistant/switch/MAC/plug_2/state'
-    command_topic: 'device/zdc1/set'
-    payload_on: '{"mac":"MAC","plug_2":{"on":1}}'
-    payload_off: '{"mac":"MAC","plug_2":{"on":0}}'
+    name: 'zDC1_plug2_MACMAC'
+    state_topic: 'device/zdc1/MACMAC/state'
+    command_topic: 'device/zdc1/MACMAC/set'
+    payload_on: '{"mac":"MACMAC","plug_2":{"on":1}}'
+    payload_off: '{"mac":"MACMAC","plug_2":{"on":0}}'
+    value_template: '{{ value_json.plug_2.on }}'
+    state_on: '1'
+    state_off: '0'
+#    availability_topic: "device/zdc1/MACMAC/availability"
+#    payload_available: 1
+#    payload_not_available: 0
   - platform: mqtt
-    name: 'zDC1_plug3_XXXX'
-    state_topic: 'homeassistant/switch/MAC/plug_3/state'
-    command_topic: 'device/zdc1/set'
-    payload_on: '{"mac":"MAC","plug_3":{"on":1}}'
-    payload_off: '{"mac":"MAC","plug_3":{"on":0}}'
+    name: 'zDC1_plug3_MACMAC'
+    state_topic: 'device/zdc1/MACMAC/state'
+    command_topic: 'device/zdc1/MACMAC/set'
+    payload_on: '{"mac":"MACMAC","plug_3":{"on":1}}'
+    payload_off: '{"mac":"MACMAC","plug_3":{"on":0}}'
+    value_template: '{{ value_json.plug_3.on }}'
+    state_on: '1'
+    state_off: '0'
+#    availability_topic: "device/zdc1/MACMAC/availability"
+#    payload_available: 1
+#    payload_not_available: 0
+
 
 sensor:
   - platform: mqtt
-    name: 'dc1_power_XXXX'
-    state_topic: 'homeassistant/sensor/MAC/power/state'
+    name: 'zdc1_power_MACMAC'
+    state_topic: 'device/zdc1/MACMAC/sensor'
     unit_of_measurement: 'W'
     icon: 'mdi:gauge'
     value_template: '{{ value_json.power }}'
   - platform: mqtt
-    name: 'dc1_current_XXXX'
-    state_topic: 'homeassistant/sensor/MAC/power/state'
+    name: 'zdc1_current_MACMAC'
+    state_topic: 'device/zdc1/MACMAC/sensor'
     unit_of_measurement: 'A'
     icon: 'mdi:gauge'
     value_template: '{{ value_json.current}}'
   - platform: mqtt
-    name: 'dc1_voltage_XXXX'
-    state_topic: 'homeassistant/sensor/MAC/power/state'
+    name: 'zdc1_voltage_MACMAC'
+    state_topic: 'device/zdc1/MACMAC/sensor'
     unit_of_measurement: 'V'
     icon: 'mdi:gauge'
     value_template: '{{ value_json.voltage}}'
@@ -68,34 +93,21 @@ sensor:
 
 homeassistant:
   customize:
-    switch.zDC1_plug0_XXXX:
-      friendly_name: DC1总开关
-    switch.zDC1_plug1_XXXX:
-      friendly_name: DC1插槽1
-    switch.zDC1_plug2_XXXX:
-      friendly_name: DC1插槽2
-    switch.zDC1_plug3_XXXX:
-      friendly_name: DC1插槽3
-    sensor.dc1_power_XXXX:
-      friendly_name: DC1功率
-    sensor.dc1_current_XXXX:
-      friendly_name: DC1电流
-    sensor.dc1_voltage_XXXX:
-      friendly_name: DC1电压
+    switch.zDC1_plug0_MACMAC:
+      friendly_name: zDC1总开关
+    switch.zDC1_plug1_MACMAC:
+      friendly_name: zDC1插槽1
+    switch.zDC1_plug2_MACMAC:
+      friendly_name: zDC1插槽2
+    switch.zDC1_plug3_MACMAC:
+      friendly_name: zDC1插槽3
+    sensor.zdc1_power_MACMAC:
+      friendly_name: zDC1功率
+    sensor.zdc1_current_MACMAC:
+      friendly_name: zDC1电流
+    sensor.zdc1_voltage_MACMAC:
+      friendly_name: zDC1电压
 
-group:
-  dc1_XXXX:
-    name: DC1插座
-    control: hidden
-    view: no
-    entities:
-      - sensor.dc1_power_XXXX
-      - sensor.dc1_voltage_XXXX
-      - sensor.dc1_current_XXXX
-      - switch.zDC1_plug0_XXXX
-      - switch.zDC1_plug1_XXXX
-      - switch.zDC1_plug2_XXXX
-      - switch.zDC1_plug3_XXXX
 
 ```
 
