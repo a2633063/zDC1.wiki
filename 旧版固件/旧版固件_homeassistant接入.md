@@ -4,7 +4,7 @@ zDC1支持接入home assistant(一下简称为ha).
 
 ## zDC1设置
 
-zDC1通过MQTT服务器接入ha.通过[MQTT配置](https://github.com/a2633063/zDC1_public/wiki/开始使用#MQTT配置)使zDC1接入ha连接的MQTT服务器.即可
+zDC1通过MQTT服务器接入ha.通过[MQTT配置](https://github.com/a2633063/zDC1/wiki/开始使用#MQTT配置)使zDC1接入ha连接的MQTT服务器.即可
 
 
 
