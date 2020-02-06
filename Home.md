@@ -14,15 +14,15 @@ Welcome to the zDC1 wiki!
 
 ## 使用步骤及方法:
 
-你需要将此项目的release固件烧录到DC1中(一般人称此步骤为刷机),见[固件烧录](https://github.com/a2633063/zDC1_public/wiki/固件烧录)  [固件下载点这里](https://github.com/a2633063/zDC1_public/releases)
+你需要将此项目的release固件烧录到DC1中(一般人称此步骤为刷机),见[固件烧录](https://github.com/a2633063/zDC1/wiki/固件烧录)  [固件下载点这里](https://github.com/a2633063/zDC1/releases)
 
 你需要安装对应android app 见项目[SmartControl_Android_MQTT](https://github.com/a2633063/SmartControl_Android_MQTT)    [点这里下载apk](https://github.com/a2633063/SmartControl_Android_MQTT/releases)
 
-> 本人不做ios,所以没有ios开发的计划,如果有人有兴趣做ios的开发,欢迎根据[通信协议](https://github.com/a2633063/zDC1_public/wiki/通信协议)开发ios端.
+> 本人不做ios,所以没有ios开发的计划,如果有人有兴趣做ios的开发,欢迎根据[通信协议](https://github.com/a2633063/zDC1/wiki/通信协议)开发ios端.
 
 
 
-以上完成后,就可以[开始使用](https://github.com/a2633063/zDC1_public/wiki/开始使用)了
+以上完成后,就可以[开始使用](https://github.com/a2633063/zDC1/wiki/开始使用)了
 
 
 
@@ -56,7 +56,7 @@ Welcome to the zDC1 wiki!
 
 > 如果你不是开发人员,请忽略此项
 
-见[通信协议](https://github.com/a2633063/zDC1_public/wiki/通信协议)
+见[通信协议](https://github.com/a2633063/zDC1/wiki/通信协议)
 
 
 
