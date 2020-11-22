@@ -22,6 +22,7 @@ zDC1通过MQTT服务器接入ha.通过[MQTT配置](https://github.com/a2633063/z
 switch:
   - platform: mqtt
     name: 'zDC1_plug0_MACMAC'
+    unique_id: zDC1_plug0_MACMAC
     state_topic: 'device/zdc1/MACMAC/state'
     command_topic: 'device/zdc1/MACMAC/set'
     payload_on: '{"mac":"MACMAC","plug_0":{"on":1},"plug_1":{"on":1},"plug_2":{"on":1},"plug_3":{"on":1}}'
@@ -34,6 +35,7 @@ switch:
 #    payload_not_available: 0
   - platform: mqtt
     name: 'zDC1_plug1_MACMAC'
+    unique_id: zDC1_plug1_MACMAC
     state_topic: 'device/zdc1/MACMAC/state'
     command_topic: 'device/zdc1/MACMAC/set'
     payload_on: '{"mac":"MACMAC","plug_1":{"on":1}}'
@@ -46,6 +48,7 @@ switch:
 #    payload_not_available: 0
   - platform: mqtt
     name: 'zDC1_plug2_MACMAC'
+    unique_id: zDC1_plug2_MACMAC
     state_topic: 'device/zdc1/MACMAC/state'
     command_topic: 'device/zdc1/MACMAC/set'
     payload_on: '{"mac":"MACMAC","plug_2":{"on":1}}'
@@ -58,6 +61,7 @@ switch:
 #    payload_not_available: 0
   - platform: mqtt
     name: 'zDC1_plug3_MACMAC'
+    unique_id: zDC1_plug3_MACMAC
     state_topic: 'device/zdc1/MACMAC/state'
     command_topic: 'device/zdc1/MACMAC/set'
     payload_on: '{"mac":"MACMAC","plug_3":{"on":1}}'
@@ -73,18 +77,21 @@ switch:
 sensor:
   - platform: mqtt
     name: 'zdc1_power_MACMAC'
+    unique_id: zdc1_power_MACMAC
     state_topic: 'device/zdc1/MACMAC/sensor'
     unit_of_measurement: 'W'
     icon: 'mdi:gauge'
     value_template: '{{ value_json.power }}'
   - platform: mqtt
     name: 'zdc1_current_MACMAC'
+    unique_id: zdc1_current_MACMAC
     state_topic: 'device/zdc1/MACMAC/sensor'
     unit_of_measurement: 'A'
     icon: 'mdi:gauge'
     value_template: '{{ value_json.current}}'
   - platform: mqtt
     name: 'zdc1_voltage_MACMAC'
+    unique_id: zdc1_voltage_MACMAC
     state_topic: 'device/zdc1/MACMAC/sensor'
     unit_of_measurement: 'V'
     icon: 'mdi:gauge'
