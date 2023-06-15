@@ -18,84 +18,79 @@ zDC1通过MQTT服务器接入ha.通过[MQTT配置](https://github.com/a2633063/z
 
 >  注意:如果接入多个zDC1,请保证以下 `name`字段唯一性.(替换MACMAC已经实现此唯一性.若不做其他修改不用管此处)
 
+20230615:更改了配置内容，设配ha 2022.12.0版本
+
 ```
-switch:
-  - platform: mqtt
-    name: 'zDC1_plug0_MACMAC'
-    unique_id: zDC1_plug0_MACMAC
-    state_topic: 'device/zdc1/MACMAC/state'
-    command_topic: 'device/zdc1/MACMAC/set'
-    payload_on: '{"mac":"MACMAC","plug_0":{"on":1},"plug_1":{"on":1},"plug_2":{"on":1},"plug_3":{"on":1}}'
-    payload_off: '{"mac":"MACMAC","plug_0":{"on":0}}'
-    value_template: '{{ value_json.plug_0.on }}'
-    state_on: '1'
-    state_off: '0'
-#    availability_topic: "device/zdc1/MACMAC/availability"
-#    payload_available: 1
-#    payload_not_available: 0
-  - platform: mqtt
-    name: 'zDC1_plug1_MACMAC'
-    unique_id: zDC1_plug1_MACMAC
-    state_topic: 'device/zdc1/MACMAC/state'
-    command_topic: 'device/zdc1/MACMAC/set'
-    payload_on: '{"mac":"MACMAC","plug_1":{"on":1}}'
-    payload_off: '{"mac":"MACMAC","plug_1":{"on":0}}'
-    value_template: '{{ value_json.plug_1.on }}'
-    state_on: '1'
-    state_off: '0'
-#    availability_topic: "device/zdc1/MACMAC/availability"
-#    payload_available: 1
-#    payload_not_available: 0
-  - platform: mqtt
-    name: 'zDC1_plug2_MACMAC'
-    unique_id: zDC1_plug2_MACMAC
-    state_topic: 'device/zdc1/MACMAC/state'
-    command_topic: 'device/zdc1/MACMAC/set'
-    payload_on: '{"mac":"MACMAC","plug_2":{"on":1}}'
-    payload_off: '{"mac":"MACMAC","plug_2":{"on":0}}'
-    value_template: '{{ value_json.plug_2.on }}'
-    state_on: '1'
-    state_off: '0'
-#    availability_topic: "device/zdc1/MACMAC/availability"
-#    payload_available: 1
-#    payload_not_available: 0
-  - platform: mqtt
-    name: 'zDC1_plug3_MACMAC'
-    unique_id: zDC1_plug3_MACMAC
-    state_topic: 'device/zdc1/MACMAC/state'
-    command_topic: 'device/zdc1/MACMAC/set'
-    payload_on: '{"mac":"MACMAC","plug_3":{"on":1}}'
-    payload_off: '{"mac":"MACMAC","plug_3":{"on":0}}'
-    value_template: '{{ value_json.plug_3.on }}'
-    state_on: '1'
-    state_off: '0'
-#    availability_topic: "device/zdc1/MACMAC/availability"
-#    payload_available: 1
-#    payload_not_available: 0
+mqtt:
+  switch:
+    - name: 'zDC1_plug0_MACMAC'
+      unique_id: zDC1_plug0_MACMAC
+      state_topic: 'device/zdc1/MACMAC/state'
+      command_topic: 'device/zdc1/MACMAC/set'
+      payload_on: '{"mac":"MACMAC","plug_0":{"on":1},"plug_1":{"on":1},"plug_2":{"on":1},"plug_3":{"on":1}}'
+      payload_off: '{"mac":"MACMAC","plug_0":{"on":0}}'
+      value_template: '{{ value_json.plug_0.on }}'
+      state_on: '1'
+      state_off: '0'
+#      availability_topic: "device/zdc1/MACMAC/availability"
+#      payload_available: 1
+#      payload_not_available: 0
+    - name: 'zDC1_plug1_MACMAC'
+      unique_id: zDC1_plug1_MACMAC
+      state_topic: 'device/zdc1/MACMAC/state'
+      command_topic: 'device/zdc1/MACMAC/set'
+      payload_on: '{"mac":"MACMAC","plug_1":{"on":1}}'
+      payload_off: '{"mac":"MACMAC","plug_1":{"on":0}}'
+      value_template: '{{ value_json.plug_1.on }}'
+      state_on: '1'
+      state_off: '0'
+#      availability_topic: "device/zdc1/MACMAC/availability"
+#      payload_available: 1
+#      payload_not_available: 0
+    - name: 'zDC1_plug2_MACMAC'
+      unique_id: zDC1_plug2_MACMAC
+      state_topic: 'device/zdc1/MACMAC/state'
+      command_topic: 'device/zdc1/MACMAC/set'
+      payload_on: '{"mac":"MACMAC","plug_2":{"on":1}}'
+      payload_off: '{"mac":"MACMAC","plug_2":{"on":0}}'
+      value_template: '{{ value_json.plug_2.on }}'
+      state_on: '1'
+      state_off: '0'
+#      availability_topic: "device/zdc1/MACMAC/availability"
+#      payload_available: 1
+#      payload_not_available: 0
+    - name: 'zDC1_plug3_MACMAC'
+      unique_id: zDC1_plug3_MACMAC
+      state_topic: 'device/zdc1/MACMAC/state'
+      command_topic: 'device/zdc1/MACMAC/set'
+      payload_on: '{"mac":"MACMAC","plug_3":{"on":1}}'
+      payload_off: '{"mac":"MACMAC","plug_3":{"on":0}}'
+      value_template: '{{ value_json.plug_3.on }}'
+      state_on: '1'
+      state_off: '0'
+#      availability_topic: "device/zdc1/MACMAC/availability"
+#      payload_available: 1
+#      payload_not_available: 0
+  sensor:
+    - name: 'zdc1_power_MACMAC'
+      unique_id: zdc1_power_MACMAC
+      state_topic: 'device/zdc1/MACMAC/sensor'
+      unit_of_measurement: 'W'
+      icon: 'mdi:gauge'
+      value_template: '{{ value_json.power }}'
+    - name: 'zdc1_current_MACMAC'
+      unique_id: zdc1_current_MACMAC
+      state_topic: 'device/zdc1/MACMAC/sensor'
+      unit_of_measurement: 'A'
+      icon: 'mdi:gauge'
+      value_template: '{{ value_json.current}}'
+    - name: 'zdc1_voltage_MACMAC'
+      unique_id: zdc1_voltage_MACMAC
+      state_topic: 'device/zdc1/MACMAC/sensor'
+      unit_of_measurement: 'V'
+      icon: 'mdi:gauge'
+      value_template: '{{ value_json.voltage}}'
 
-
-sensor:
-  - platform: mqtt
-    name: 'zdc1_power_MACMAC'
-    unique_id: zdc1_power_MACMAC
-    state_topic: 'device/zdc1/MACMAC/sensor'
-    unit_of_measurement: 'W'
-    icon: 'mdi:gauge'
-    value_template: '{{ value_json.power }}'
-  - platform: mqtt
-    name: 'zdc1_current_MACMAC'
-    unique_id: zdc1_current_MACMAC
-    state_topic: 'device/zdc1/MACMAC/sensor'
-    unit_of_measurement: 'A'
-    icon: 'mdi:gauge'
-    value_template: '{{ value_json.current}}'
-  - platform: mqtt
-    name: 'zdc1_voltage_MACMAC'
-    unique_id: zdc1_voltage_MACMAC
-    state_topic: 'device/zdc1/MACMAC/sensor'
-    unit_of_measurement: 'V'
-    icon: 'mdi:gauge'
-    value_template: '{{ value_json.voltage}}'
 
 
 homeassistant:
